@@ -40,6 +40,8 @@ const variants = [
 			// Also build a simple HTML version (typed-looking text + signature with logo).
 			html: 'osobisty-ogolny.html',
 			subject: 'Sprzątanie – {{obiekt}}',
+			/** Who usually decides about cleaning here (used in the closing question). */
+			who: 'np. zarządcy, dyrektora lub kierownika administracji',
 			what: 'Zajmujemy się sprzątaniem klatek schodowych, biur i lokali, mieszkań po remoncie oraz mieszkań na wynajem krótkoterminowy.',
 			how: 'Sprzątamy dokładnie i starannie – jednorazowo lub regularnie, w zakresie dopasowanym do obiektu.',
 		},
@@ -62,6 +64,8 @@ const variants = [
 		plain: {
 			file: 'osobisty-wspolnoty.txt',
 			subject: 'Sprzątanie klatek schodowych – {{obiekt}}',
+			/** Who usually decides about cleaning here (used in the closing question). */
+			who: 'np. zarządcy budynku lub członka zarządu wspólnoty',
 			what: 'Zajmujemy się m.in. sprzątaniem klatek schodowych dla wspólnot mieszkaniowych i zarządców.',
 			how: 'Sprzątamy dokładnie i starannie – schody, podłogi, poręcze, drzwi i okna na klatce, regularnie lub jednorazowo.',
 		},
@@ -84,6 +88,8 @@ const variants = [
 		plain: {
 			file: 'osobisty-biura.txt',
 			subject: 'Sprzątanie biura – {{obiekt}}',
+			/** Who usually decides about cleaning here (used in the closing question). */
+			who: 'np. office managera, dyrektora lub kierownika administracji',
 			what: 'Zajmujemy się m.in. sprzątaniem biur i lokali usługowych.',
 			how: 'Sprzątamy dokładnie i starannie – jednorazowo lub regularnie, w terminach dopasowanych do Państwa.',
 		},
@@ -106,6 +112,8 @@ const variants = [
 		plain: {
 			file: 'osobisty-najem.txt',
 			subject: 'Sprzątanie apartamentów – {{obiekt}}',
+			/** Who usually decides about cleaning here (used in the closing question). */
+			who: 'np. właściciela lub osoby zarządzającej apartamentami',
 			what: 'Zajmujemy się m.in. sprzątaniem mieszkań na wynajem krótkoterminowy.',
 			how: 'Sprzątamy dokładnie między pobytami gości – z wymianą pościeli i ręczników oraz uzupełnieniem podstawowych zapasów.',
 		},
@@ -304,7 +312,8 @@ const email = (v) => `<!doctype html>
 
 /**
  * Plain personal e-mail for first contact: reads like a typed message, so it lands in the main
- * inbox and invites a reply. Ends with a question, which also asks consent to send the full offer.
+ * inbox and invites a reply. Ends by asking for the contact of the person responsible for cleaning
+ * (or offers to send it directly if the reader decides), before sending the full offer.
  */
 const plainEmail = (v) => `Temat: ${v.plain.subject}
 
@@ -316,7 +325,7 @@ Nazywam się ${SENDER} i reprezentuję firmę PerfectWnętrza z Krakowa. ${v.pla
 
 ${v.plain.how} Stawiamy na wysoką jakość, a wycena jest bezpłatna.
 
-Czy mogę przesłać ofertę albo zadzwonić w dogodnym terminie?
+Czy byłaby możliwość przekazania mi adresu e-mail lub numeru telefonu osoby odpowiedzialnej za sprzątanie – ${v.plain.who}? A jeśli to Państwo decydują w tej sprawie, chętnie prześlę ofertę bezpośrednio.
 
 Pozdrawiam serdecznie,
 ${SENDER}
@@ -355,7 +364,7 @@ const plainHtml = (v) => `<!doctype html>
         <p style="margin:0 0 16px;">{{dlaczego}}</p>
         <p style="margin:0 0 16px;">Nazywam się ${SENDER} i reprezentuję firmę PerfectWnętrza z&nbsp;Krakowa. ${v.plain.what}</p>
         <p style="margin:0 0 16px;">${v.plain.how} <strong>Stawiamy na wysoką jakość</strong>, a&nbsp;wycena jest bezpłatna.</p>
-        <p style="margin:0 0 24px;">Czy mogę przesłać ofertę albo zadzwonić w&nbsp;dogodnym terminie?</p>
+        <p style="margin:0 0 24px;">Czy byłaby możliwość przekazania mi adresu e-mail lub numeru telefonu osoby odpowiedzialnej za sprzątanie – ${v.plain.who}? A&nbsp;jeśli to Państwo decydują w&nbsp;tej sprawie, chętnie prześlę ofertę bezpośrednio.</p>
         <p style="margin:0 0 20px;">Pozdrawiam serdecznie,</p>
       </td>
     </tr>
