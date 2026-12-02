@@ -4,7 +4,7 @@ These e-mails are **not part of the website**. Astro only publishes `src/pages` 
 
 ## Which one to use
 
-1. **First contact → plain personal e-mail** (`osobisty-*.txt`). It looks typed by you: no picture, no button. It lands in the main inbox and ends with a question ("Czy mogę przesłać ofertę…?"), which invites a reply and asks permission to send the offer.
+1. **First contact → plain personal e-mail** (`osobisty-*.txt`). It looks typed by you: no picture, no button. It lands in the main inbox and ends by asking for the e-mail or phone of the person responsible for cleaning (building manager, director, office manager, owner…), or offers to send the offer directly if the reader is the one who decides. That invites a reply and asks permission before you send the offer.
 2. **After they say yes → designed offer** (`sprzatanie-*.html`), with picture, list and "Poproś o bezpłatną wycenę" button.
 
 | For whom | 1. Plain (first contact) | 2. Designed offer |
@@ -50,4 +50,4 @@ node scripts/build-emails.mjs
 
 ## Before sending to new contacts
 
-In Poland, sending a commercial offer by e-mail generally requires the recipient's prior consent, even to a business. The plain e-mail is written to ask that permission ("Czy mogę przesłać ofertę…?"). Send the designed offer to people who said yes or asked for it.
+In Poland, sending a commercial offer by e-mail generally requires the recipient's prior consent, even to a business. The plain e-mail asks for the right contact person before you send the offer, which also covers that permission. Send the designed offer to people who said yes or asked for it.
