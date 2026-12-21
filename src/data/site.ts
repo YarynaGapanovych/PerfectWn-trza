@@ -21,7 +21,15 @@ export const site = {
 	whatsapp: '',
 
 	/** Links to profiles (Google Business Profile, Facebook, Instagram, Oferteo, Fixly…). Used in schema.org `sameAs`. */
-	profiles: [] as string[],
+	/** Social pages shown as icons in the footer. Empty string = icon hidden. */
+	social: {
+		linkedin: 'https://www.linkedin.com/company/perfectwn%C4%99trza/',
+		facebook: 'https://www.facebook.com/profile.php?id=61597744926604',
+	},
+	profiles: [
+		'https://www.linkedin.com/company/perfectwn%C4%99trza/',
+		'https://www.facebook.com/profile.php?id=61597744926604',
+	] as string[],
 	/** "Write a review" link from Google Business Profile (Ask for reviews → copy link). Empty = button hidden. */
 	googleReviewUrl: '',
 
