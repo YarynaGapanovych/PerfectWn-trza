@@ -4,7 +4,7 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Lightbox from '../components/Lightbox.astro';
-import { getSelectedImages, projectText, type Project } from '../lib/portfolio';
+import { getGalleryImages, getPairs, projectText, type Project, type ProjectImage } from '../lib/portfolio';
 import { getLang, localize, useT } from '../i18n';
 
 interface Props {
@@ -18,28 +18,58 @@ const lang = getLang(Astro.url);
 const t = useT(lang);
 const p = t.project;
 const L = (path: string) => localize(path, lang);
-const { title, location, scope } = projectText(project, lang);
+const { title, summary, location, duration, scope } = projectText(project, lang);
+const { area, year } = project.data;
 const prevTitle = projectText(prev, lang).title;
 const nextTitle = projectText(next, lang).title;
 
-const images = await Promise.all(
-	(await getSelectedImages(project)).map(async (img, i) => ({
-		...img,
-		alt: `${title} — ${p.photo} ${i + 1}`,
-		large: await getImage({ src: img.src, width: 1800, format: 'webp' }),
+// Facts row; anything not filled in for the project is left out.
+const facts = [
+	{ label: p.location, value: location },
+	{ label: p.area, value: area && `${area} m²` },
+	{ label: p.duration, value: duration },
+	{ label: p.year, value: year },
+].filter((fact) => fact.value);
+
+const withLarge = async (img: ProjectImage, label: string) => ({
+	...img,
+	alt: `${title} — ${label}`,
+	large: await getImage({ src: img.src, width: 1800, format: 'webp' }),
+});
+const pairs = await Promise.all(
+	(await getPairs(project)).map(async (pair) => ({
+		beforeLabel: pair.inProgress ? p.during : p.before,
+		before: await withLarge(pair.before, (pair.inProgress ? p.during : p.before).toLowerCase()),
+		after: await withLarge(pair.after, p.after.toLowerCase()),
 	})),
 );
+const images = await Promise.all((await getGalleryImages(project)).map((img, i) => withLarge(img, `${p.photo} ${i + 1}`)));
 ---
 
 <Layout
 	title={`${title} — ${p.metaSuffix} | PerfectWnętrza`}
-	description={`${title}${location ? `, ${location}` : ''}. ${p.metaDescription}`}
+	description={`${summary ?? `${title}${location ? `, ${location}` : ''}.`} ${p.metaDescription}`}
 >
 	<Header />
 	<main>
 		<section class="intro">
 			<div class="container">
+				<a href={L('/#realizacje')} class="back"><span aria-hidden="true">←</span> {p.all}</a>
 				<h1>{title}</h1>
+				{summary && <p class="summary">{summary}</p>}
+
+				{
+					facts.length > 0 && (
+						<dl class="facts">
+							{facts.map((fact) => (
+								<div>
+									<dt>{fact.label}</dt>
+									<dd>{fact.value}</dd>
+								</div>
+							))}
+						</dl>
+					)
+				}
 
 				{
 					scope && scope.length > 0 && (
@@ -54,6 +84,39 @@ const images = await Promise.all(
 
 		<section class="gallery-section">
 			<div class="container">
+				{
+					pairs.map((pair, i) => (
+						<div class="pair">
+								<figure>
+									<a href={pair.before.large.src} data-lightbox aria-label={`${p.zoom}: ${pair.before.alt}`}>
+										<Picture
+											src={pair.before.src}
+											alt={pair.before.alt}
+											widths={[400, 800, 1200]}
+											sizes="(max-width: 1200px) 50vw, 560px"
+											formats={['avif', 'webp']}
+											loading={i === 0 ? 'eager' : 'lazy'}
+										/>
+									</a>
+									<figcaption>{pair.beforeLabel}</figcaption>
+								</figure>
+								<figure>
+									<a href={pair.after.large.src} data-lightbox aria-label={`${p.zoom}: ${pair.after.alt}`}>
+										<Picture
+											src={pair.after.src}
+											alt={pair.after.alt}
+											widths={[400, 800, 1200]}
+											sizes="(max-width: 1200px) 50vw, 560px"
+											formats={['avif', 'webp']}
+											loading={i === 0 ? 'eager' : 'lazy'}
+										/>
+									</a>
+									<figcaption>{p.after}</figcaption>
+								</figure>
+						</div>
+					))
+				}
+
 				<ul class="gallery">
 					{
 						images.map((img, i) => (
@@ -65,7 +128,7 @@ const images = await Promise.all(
 										widths={[400, 800, 1200]}
 										sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 380px"
 										formats={['avif', 'webp']}
-										loading={i < 3 ? 'eager' : 'lazy'}
+										loading={i < 3 && !pairs.length ? 'eager' : 'lazy'}
 									/>
 								</a>
 							</li>
@@ -103,10 +166,71 @@ const images = await Promise.all(
 
 <style>
 	.intro {
-		padding: 64px 0 48px;
+		padding: 40px 0 48px;
+	}
+	.back {
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+		min-height: 44px;
+		margin-bottom: 16px;
+		font-size: 15px;
+		text-decoration: none;
+		color: var(--accent-dark);
+	}
+	.back span {
+		font-size: 20px;
+		transition: transform 0.2s;
+	}
+	.back:hover span {
+		transform: translateX(-4px);
 	}
 	h1 {
 		font-size: clamp(34px, 5vw, 56px);
+	}
+	.summary {
+		margin-top: 20px;
+		max-width: 680px;
+		color: var(--muted);
+		font-size: 17px;
+	}
+	.facts {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 20px 48px;
+		margin: 32px 0 0;
+	}
+	.facts dt {
+		font-size: 12px;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--accent);
+	}
+	.facts dd {
+		margin: 4px 0 0;
+		font-size: 18px;
+	}
+	.pair {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 16px;
+		max-width: 960px;
+		margin-bottom: 40px;
+	}
+	.pair figure {
+		position: relative;
+		margin: 0;
+	}
+	.pair figcaption {
+		position: absolute;
+		top: 12px;
+		left: 12px;
+		padding: 5px 12px;
+		font-size: 13px;
+		color: #fff;
+		background: rgba(43, 43, 43, 0.82);
+		border-radius: var(--radius);
+		pointer-events: none;
 	}
 	.scope {
 		margin-top: 32px;
@@ -135,22 +259,29 @@ const images = await Promise.all(
 		break-inside: avoid;
 		margin-bottom: 16px;
 	}
-	.gallery a {
+	.gallery a,
+	.pair a {
 		display: block;
 		overflow: hidden;
 		border-radius: var(--radius);
 		background: var(--mist);
 		cursor: zoom-in;
 	}
-	.gallery :global(img) {
+	.gallery :global(img),
+	.pair :global(img) {
 		width: 100%;
 		height: auto;
 		transition: transform 0.4s ease, opacity 0.2s;
 	}
-	.gallery a:hover :global(img) {
+	.pair :global(picture) {
+		display: block;
+	}
+	.gallery a:hover :global(img),
+	.pair a:hover :global(img) {
 		transform: scale(1.03);
 	}
-	.gallery a:focus-visible {
+	.gallery a:focus-visible,
+	.pair a:focus-visible {
 		outline: 2px solid var(--accent);
 		outline-offset: 3px;
 	}
@@ -205,10 +336,17 @@ const images = await Promise.all(
 	}
 	@media (max-width: 600px) {
 		.intro {
-			padding: 40px 0 32px;
+			padding: 20px 0 32px;
 		}
 		.gallery {
 			columns: 1;
+		}
+		.pair {
+			gap: 8px;
+		}
+		.pair figcaption {
+			top: 8px;
+			left: 8px;
 		}
 		.gallery-section {
 			padding-bottom: 64px;

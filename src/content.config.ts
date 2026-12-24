@@ -11,7 +11,9 @@ import { z } from 'astro/zod';
  */
 const projectText = z.object({
 	title: z.string().optional(),
+	summary: z.string().optional(),
 	location: z.string().optional(),
+	duration: z.string().optional(),
 	scope: z.array(z.string()).optional(),
 });
 
@@ -24,6 +26,11 @@ const projects = defineCollection({
 		cover: z.string().optional(),
 		/** Photos shown on the site, in this order. Omit to show every photo in the folder. */
 		photos: z.array(z.string()).optional(),
+		/** Before/after pairs, shown side by side above the other photos. The first "after" is the default cover.
+		 *  Set `inProgress: true` when the first photo was taken during the work, so it isn't labelled "before". */
+		pairs: z.array(z.object({ before: z.string(), after: z.string(), inProgress: z.boolean().default(false) })).default([]),
+		/** One or two sentences about the work: project page and Google description. */
+		summary: z.string().optional(),
 		location: z.string().optional(),
 		area: z.number().optional(),
 		duration: z.string().optional(),

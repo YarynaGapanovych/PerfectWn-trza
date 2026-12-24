@@ -10,7 +10,6 @@ translations:
 draft: true
 photos:
   - lazienki-13.jpg
-  - lazienki-10.jpg
   - lazienki-01.jpg
   - lazienki-06.jpg
 # location: 'Kraków'
