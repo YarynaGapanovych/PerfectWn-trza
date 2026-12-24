@@ -11,11 +11,17 @@ const files = import.meta.glob<{ default: ImageMetadata }>(
 	'/src/assets/portfolio/**/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}',
 );
 
-/** Title, location and scope of a project in the given language (falls back to Polish). */
+/** Text fields of a project in the given language (each falls back to Polish). */
 export function projectText(project: Project, lang: Lang) {
-	const { title, location, scope } = project.data;
+	const { title, summary, location, duration, scope } = project.data;
 	const tr = lang === 'pl' ? undefined : project.data.translations?.[lang];
-	return { title: tr?.title ?? title, location: tr?.location ?? location, scope: tr?.scope ?? scope };
+	return {
+		title: tr?.title ?? title,
+		summary: tr?.summary ?? summary,
+		location: tr?.location ?? location,
+		duration: tr?.duration ?? duration,
+		scope: tr?.scope ?? scope,
+	};
 }
 
 /** File names in a project folder, sorted (e.g. biuro-01.jpg, biuro-02.jpg…). Nothing is imported. */
@@ -28,13 +34,13 @@ function folderFiles(folder: string): string[] {
 }
 
 /**
- * Names of the photos a project shows: the ones listed in `photos` (in that order),
- * or every photo in its folder when `photos` is not set.
+ * Names of the photos a project shows: the before/after pairs first, then the ones listed
+ * in `photos` (in that order), or every other photo in its folder when `photos` is not set.
  */
 function selectedNames(project: Project): string[] {
 	const available = folderFiles(project.data.folder);
-	const { photos } = project.data;
-	if (!photos?.length) return available;
+	const paired = project.data.pairs.flatMap((pair) => [pair.before, pair.after]);
+	const photos = [...new Set([...paired, ...(project.data.photos ?? available)])];
 	const missing = photos.filter((n) => !available.includes(n));
 	if (missing.length) {
 		throw new Error(
@@ -53,13 +59,27 @@ export function countPhotos(project: Project): number {
 	return selectedNames(project).length;
 }
 
-export async function getSelectedImages(project: Project): Promise<ProjectImage[]> {
-	return Promise.all(selectedNames(project).map((n) => load(project.data.folder, n)));
+/** Photos for the gallery: everything selected that is not already in a before/after pair. */
+export async function getGalleryImages(project: Project): Promise<ProjectImage[]> {
+	const { folder, pairs } = project.data;
+	const paired = pairs.flatMap((pair) => [pair.before, pair.after]);
+	return Promise.all(selectedNames(project).filter((n) => !paired.includes(n)).map((n) => load(folder, n)));
+}
+
+export async function getPairs(project: Project): Promise<{ before: ProjectImage; after: ProjectImage; inProgress: boolean }[]> {
+	const { folder, pairs } = project.data;
+	return Promise.all(
+		pairs.map(async ({ before, after, inProgress }) => ({
+			before: await load(folder, before),
+			after: await load(folder, after),
+			inProgress,
+		})),
+	);
 }
 
 export async function getCover(project: Project): Promise<ImageMetadata | undefined> {
-	const { cover, folder } = project.data;
-	const name = cover && folderFiles(folder).includes(cover) ? cover : selectedNames(project)[0];
+	const { cover, folder, pairs } = project.data;
+	const name = cover && folderFiles(folder).includes(cover) ? cover : (pairs[0]?.after ?? selectedNames(project)[0]);
 	return name ? (await load(folder, name)).src : undefined;
 }
 

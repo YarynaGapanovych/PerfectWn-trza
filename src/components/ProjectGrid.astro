@@ -7,11 +7,12 @@ interface Props {
 }
 
 const { projects } = Astro.props;
+// Rows of three; start with one or two rows of two when needed, so no card is left alone at the end.
+const wide = [0, 4, 2][projects.length % 3];
 ---
 
-<!-- Desktop: first two projects large (half width each), the rest in rows of three. -->
-<ul class="project-grid">
-	{projects.map((p, i) => <ProjectCard project={p} eager={i < 2} large={i < 2} />)}
+<ul class:list={['project-grid', `wide-${wide}`]}>
+	{projects.map((p, i) => <ProjectCard project={p} eager={i < 2} large={i < wide} />)}
 </ul>
 
 <style>
@@ -26,7 +27,8 @@ const { projects } = Astro.props;
 	.project-grid > :global(li) {
 		grid-column: span 2;
 	}
-	.project-grid > :global(li:nth-child(-n + 2)) {
+	.wide-2 > :global(li:nth-child(-n + 2)),
+	.wide-4 > :global(li:nth-child(-n + 4)) {
 		grid-column: span 3;
 	}
 	@media (max-width: 900px) {
@@ -34,8 +36,7 @@ const { projects } = Astro.props;
 			grid-template-columns: repeat(2, 1fr);
 			gap: 40px 24px;
 		}
-		.project-grid > :global(li),
-		.project-grid > :global(li:nth-child(-n + 2)) {
+		.project-grid > :global(li:nth-child(n)) {
 			grid-column: span 1;
 		}
 		/* Odd number of projects: let the last one span the full row. */
@@ -46,6 +47,9 @@ const { projects } = Astro.props;
 	@media (max-width: 600px) {
 		.project-grid {
 			grid-template-columns: 1fr;
+		}
+		.project-grid > :global(li:nth-child(n)) {
+			grid-column: 1 / -1;
 		}
 	}
 </style>
