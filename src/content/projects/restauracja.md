@@ -9,9 +9,15 @@ translations:
   en:
     title: 'Restaurant refresh'
     summary: 'Repairing and repainting the dark walls and the counter base in a restaurant.'
+    scope:
+      - 'Filling damage on the walls and counter base'
+      - 'Repainting the dark surfaces'
   uk:
     title: 'Оновлення закладу харчування'
     summary: 'Ремонт і фарбування темних стін та основи стійки в закладі.'
+    scope:
+      - 'Шпаклювання пошкоджень на стінах та основі стійки'
+      - 'Фарбування темних поверхонь'
 pairs:
   - before: restauracja-04.jpg
     after: restauracja-06.jpg
@@ -21,7 +27,8 @@ photos: []
 # location: 'Kraków'
 # area: 45          # m²
 # duration: '6 tygodni'
-# year: 2026
-# scope:
-#   - 'Przykładowy zakres prac'
+year: 2026
+scope:
+  - 'Szpachlowanie ubytków na ścianach i obudowie baru'
+  - 'Malowanie ciemnych powierzchni'
 ---
