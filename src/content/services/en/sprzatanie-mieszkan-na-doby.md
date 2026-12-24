@@ -1,6 +1,6 @@
 ---
 name: 'Short-term rental cleaning'
-metaTitle: 'Short-term rental cleaning in Kraków — Airbnb, Booking | PerfectWnętrza'
+metaTitle: 'Short-term rental cleaning in Kraków — Airbnb | PerfectWnętrza'
 description: 'Cleaning short-term rental apartments in Kraków: cleaning between guests, changing bed linen and towels, restocking supplies. Free quote.'
 kind: cleaning
 title: 'Apartment cleaning'

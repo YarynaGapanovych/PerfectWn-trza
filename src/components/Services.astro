@@ -1,4 +1,5 @@
 ---
+import CardLinks from './CardLinks.astro';
 import { getLang, localize, useT } from '../i18n';
 
 const lang = getLang(Astro.url);
@@ -12,7 +13,9 @@ const images = [
 	'/services/malowanie-podlogi.svg',
 	'/services/nadzor.svg',
 ];
-const services = t.cards.map((c, i) => ({ ...c, image: images[i] }));
+// Landing pages linked from each card (same order); cards without a page of their own have none.
+const pages = [['wykonczenie-mieszkan'], ['remont-mieszkania'], ['remont-lazienki', 'remont-kuchni']];
+const services = t.cards.map((c, i) => ({ ...c, image: images[i], pages: pages[i] }));
 ---
 
 <section class="section services" id="uslugi">
@@ -33,6 +36,7 @@ const services = t.cards.map((c, i) => ({ ...c, image: images[i] }));
 						<span class="num">{String(i + 1).padStart(2, '0')}</span>
 						<h3>{s.title}</h3>
 						<p>{s.text}</p>
+						<CardLinks slugs={s.pages} />
 					</li>
 				))
 			}

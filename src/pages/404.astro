@@ -1,0 +1,67 @@
+---
+// Shown by Netlify for any address that doesn't exist, in every language, so the text is in all three.
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const others = [
+	{ lang: 'en', text: 'This page doesn’t exist.', href: '/en/', link: 'Go to the home page' },
+	{ lang: 'uk', text: 'Такої сторінки не існує.', href: '/uk/', link: 'На головну сторінку' },
+];
+---
+
+<Layout title="Nie znaleziono strony | PerfectWnętrza" description="Ta strona nie istnieje lub została przeniesiona." noindex>
+	<Header />
+	<main>
+		<section class="not-found">
+			<div class="container">
+				<span class="eyebrow">404</span>
+				<h1>Nie ma takiej strony</h1>
+				<p>Adres mógł się zmienić albo zawiera literówkę. Przejdź do jednej z głównych stron:</p>
+				<div class="actions">
+					<a href="/" class="btn btn-primary">Remonty</a>
+					<a href="/sprzatanie/" class="btn btn-ghost">Sprzątanie</a>
+					<a href="/#realizacje" class="btn btn-ghost">Realizacje</a>
+				</div>
+				<ul>
+					{others.map((o) => <li lang={o.lang}>{o.text} <a href={o.href}>{o.link}</a></li>)}
+				</ul>
+			</div>
+		</section>
+	</main>
+	<Footer />
+</Layout>
+
+<style>
+	.not-found {
+		padding: 96px 0 120px;
+	}
+	h1 {
+		margin-top: 12px;
+		font-size: clamp(34px, 5vw, 56px);
+	}
+	p {
+		margin-top: 20px;
+		max-width: 560px;
+		color: var(--muted);
+		font-size: 17px;
+	}
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+		margin-top: 32px;
+	}
+	ul {
+		list-style: none;
+		margin: 48px 0 0;
+		padding: 0;
+		color: var(--muted);
+	}
+	li {
+		padding: 6px 0;
+	}
+	li a {
+		color: var(--accent-dark);
+	}
+</style>

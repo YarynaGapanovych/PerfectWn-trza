@@ -15,6 +15,7 @@ translations:
   uk:
     title: 'Оновлення закладу харчування'
     summary: 'Ремонт і фарбування темних стін та основи стійки в закладі.'
+    location: 'Краків'
     scope:
       - 'Шпаклювання пошкоджень на стінах та основі стійки'
       - 'Фарбування темних поверхонь'
@@ -24,7 +25,7 @@ pairs:
   - before: restauracja-03.jpg
     after: restauracja-05.jpg
 photos: []
-# location: 'Kraków'
+location: 'Kraków'
 # area: 45          # m²
 # duration: '6 tygodni'
 year: 2026

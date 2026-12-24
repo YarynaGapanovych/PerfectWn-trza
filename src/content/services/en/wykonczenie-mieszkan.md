@@ -1,7 +1,7 @@
 ---
 name: 'Turnkey apartment finishing'
 metaTitle: 'Turnkey apartment finishing in Kraków | PerfectWnętrza'
-description: 'Turnkey apartment finishing in Kraków and the surrounding area: skimming, floors, bathrooms, built-ins, lighting and doors. One team, one schedule, a free quote.'
+description: 'Turnkey apartment finishing in Kraków and nearby: skimming, floors, bathrooms, built-ins, lighting and doors. One team, one schedule, a free quote.'
 title: 'Turnkey'
 titleAccent: 'apartment finishing'
 lead: 'We finish apartments in Kraków and the surrounding area from start to finish — from skimming and floors, through bathrooms and kitchens, to fitting lighting and doors. You choose the scope, we look after quality and deadlines.'

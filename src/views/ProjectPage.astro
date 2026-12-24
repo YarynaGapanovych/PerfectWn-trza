@@ -47,8 +47,8 @@ const images = await Promise.all((await getGalleryImages(project)).map((img, i) 
 ---
 
 <Layout
-	title={`${title} — ${p.metaSuffix} | PerfectWnętrza`}
-	description={`${summary ?? `${title}${location ? `, ${location}` : ''}.`} ${p.metaDescription}`}
+	title={`${title} — ${location ?? p.metaSuffix} | PerfectWnętrza`}
+	description={`${title}${location ? ` — ${location}` : ''}. ${summary ?? p.metaDescription}`}
 >
 	<Header />
 	<main>

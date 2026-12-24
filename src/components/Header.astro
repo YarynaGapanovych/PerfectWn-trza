@@ -44,7 +44,9 @@ const hasForm = path === '/' || path === '/sprzatanie/' || path.startsWith('/usl
 const contactHref = hasForm ? '#kontakt' : L(mode === 'cleaning' ? '/sprzatanie/#kontakt' : '/#kontakt');
 
 // The same page in each language (all languages share the same slugs).
-const switcher = langs.map((l) => ({ lang: l, href: localize(Astro.url.pathname, l) }));
+// The "page not found" page has no language versions, so its switcher goes to the home pages.
+const switchPath = Astro.url.pathname.startsWith('/404') ? '/' : Astro.url.pathname;
+const switcher = langs.map((l) => ({ lang: l, href: localize(switchPath, l) }));
 ---
 
 <header class="header">

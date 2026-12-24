@@ -1,7 +1,7 @@
 ---
 name: 'Remont mieszkania'
-metaTitle: 'Remont mieszkania Kraków — remonty i modernizacje | PerfectWnętrza'
-description: 'Remonty i modernizacje mieszkań, domów i lokali użytkowych w Krakowie i okolicach. Odświeżenie lub pełna przebudowa — z jednym opiekunem zlecenia i bezpłatną wyceną.'
+metaTitle: 'Remont mieszkania Kraków — bezpłatna wycena | PerfectWnętrza'
+description: 'Remonty mieszkań, domów i lokali użytkowych w Krakowie i okolicach. Odświeżenie lub pełna przebudowa, jeden opiekun zlecenia i bezpłatna wycena.'
 title: 'Remont mieszkania'
 titleAccent: 'bez niespodzianek'
 lead: 'Odświeżenie albo pełna przebudowa mieszkania, domu czy lokalu użytkowego. Jeden zespół, jeden harmonogram i pełna odpowiedzialność za efekt.'

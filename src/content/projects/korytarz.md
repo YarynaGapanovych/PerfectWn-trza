@@ -17,6 +17,7 @@ translations:
   uk:
     title: 'Передпокій з дерев’яними рейками'
     summary: 'Стіна з дерев’яних рейок із гачками, лавка з місцем для взуття та дзеркало з підсвіткою.'
+    location: 'Краків'
     scope:
       - 'Стіна з дерев’яних рейок'
       - 'Лавка з місцем для взуття'
@@ -25,7 +26,7 @@ translations:
 photos:
   - korytarz-02.jpg
   - korytarz-01.jpg
-# location: 'Kraków'
+location: 'Kraków'
 # area: 45          # m²
 # duration: '6 tygodni'
 # year: 2026

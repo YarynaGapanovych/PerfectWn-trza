@@ -1,7 +1,7 @@
 ---
 name: 'Remont łazienki'
-metaTitle: 'Remont łazienki Kraków — kompleksowo, z bezpłatną wyceną | PerfectWnętrza'
-description: 'Remont łazienki w Krakowie i okolicach: prace glazurnicze, instalacje, zabudowy na wymiar i sprzątanie po remoncie. Jeden opiekun zlecenia i bezpłatna wycena.'
+metaTitle: 'Remont łazienki Kraków — bezpłatna wycena | PerfectWnętrza'
+description: 'Remont łazienki w Krakowie i okolicach: płytki, instalacje, zabudowy na wymiar i sprzątanie po remoncie. Jeden opiekun zlecenia, bezpłatna wycena.'
 title: 'Remont łazienki'
 titleAccent: 'w Krakowie'
 lead: 'Kompleksowo remontujemy łazienki i toalety — od precyzyjnych prac glazurniczych, przez instalacje, po zabudowy na wymiar. Jeden zespół, jasny harmonogram i bezpłatna wycena.'

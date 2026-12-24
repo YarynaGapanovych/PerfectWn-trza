@@ -16,6 +16,7 @@ translations:
   uk:
     title: 'Ванна кімната з підлогою під терацо'
     summary: 'Біла плитка на стінах, підлога під терацо та душ із лінійним трапом.'
+    location: 'Краків'
     scope:
       - 'Плитка під терацо на підлозі'
       - 'Біла плитка на стінах'
@@ -25,7 +26,7 @@ pairs:
     after: lazienki-10.jpg
     inProgress: true
 photos: []
-# location: 'Kraków'
+location: 'Kraków'
 # area: 45          # m²
 # duration: '6 tygodni'
 # year: 2026
