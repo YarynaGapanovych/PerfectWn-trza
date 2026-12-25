@@ -8,8 +8,8 @@ const t = useT(lang);
 const f = t.footer;
 const year = new Date().getFullYear();
 const services = await getServices(lang);
-// Footer list of service landing pages (/uslugi/…). Hidden for now; set to true to show it again.
-const showServices = false;
+// Footer list of service landing pages (/uslugi/…): also how Google finds them. Set to false to hide it.
+const showServices = true;
 const L = (path: string) => localize(path, lang);
 ---
 
@@ -163,7 +163,11 @@ const L = (path: string) => localize(path, lang);
 	@media (max-width: 760px) {
 		.top,
 		.top.with-services {
-			grid-template-columns: 1fr 1fr;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 40px 24px;
+		}
+		.top.with-services .col:last-child {
+			grid-column: 1 / -1;
 		}
 		.brand {
 			grid-column: 1 / -1;

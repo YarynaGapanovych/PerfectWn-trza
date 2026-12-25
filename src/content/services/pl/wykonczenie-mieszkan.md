@@ -1,7 +1,7 @@
 ---
 name: 'Wykończenie mieszkań pod klucz'
 metaTitle: 'Wykończenie mieszkań pod klucz Kraków | PerfectWnętrza'
-description: 'Wykończenie mieszkań pod klucz w Krakowie i okolicach: gładzie, podłogi, łazienki, zabudowy, oświetlenie i drzwi. Jeden zespół, jeden harmonogram, bezpłatna wycena.'
+description: 'Wykończenie mieszkań pod klucz w Krakowie i okolicach: gładzie, podłogi, łazienki, zabudowy, oświetlenie i drzwi. Jeden zespół, bezpłatna wycena.'
 title: 'Wykończenie mieszkań'
 titleAccent: 'pod klucz'
 lead: 'Kompleksowo wykańczamy mieszkania w Krakowie i okolicach — od gładzi i podłóg, przez łazienki i kuchnie, po montaż oświetlenia i drzwi. Ty wybierasz zakres, my dbamy o jakość i terminy.'

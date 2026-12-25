@@ -16,6 +16,7 @@ translations:
   uk:
     title: 'Душ із лінійним трапом'
     summary: 'Душ у світлій плитці з лінійним трапом і скляною перегородкою в чорній рамі.'
+    location: 'Краків'
     scope:
       - 'Плитка на стінах і підлозі душу'
       - 'Монтаж лінійного трапа'
@@ -23,7 +24,7 @@ translations:
 photos:
   - lazienka-3-03.jpg
   - lazienka-3-05.jpg
-# location: 'Kraków'
+location: 'Kraków'
 # area: 45          # m²
 # duration: '6 tygodni'
 # year: 2026

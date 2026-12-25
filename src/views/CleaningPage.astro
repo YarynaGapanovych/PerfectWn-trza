@@ -7,6 +7,7 @@ import Steps from '../components/Steps.astro';
 import PageHero from '../components/PageHero.astro';
 import Reviews from '../components/Reviews.astro';
 import Faq from '../components/Faq.astro';
+import CardLinks from '../components/CardLinks.astro';
 import Lightbox from '../components/Lightbox.astro';
 import { Picture, getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
@@ -19,7 +20,12 @@ const c = t.cleaning;
 
 // Only list services PerfectWnętrza actually offers. Text: i18n dictionaries (cleaning.cards, same order).
 const images = ['/cleaning/klatka.svg', '/cleaning/po-remoncie.svg', '/cleaning/komercyjne.svg', '/cleaning/niekomercyjne.svg', '/cleaning/najem.svg'];
-const services = c.cards.map((card, i) => ({ ...card, image: images[i] }));
+const services = c.cards.map((card, i) => ({
+	...card,
+	image: images[i],
+	// Short-term rentals (last card) have their own landing page.
+	pages: images[i] === '/cleaning/najem.svg' ? ['sprzatanie-mieszkan-na-doby'] : [],
+}));
 
 // For Google: this page is a cleaning service of the business (Layout adds the business itself).
 const pageUrl = new URL(localize('/sprzatanie/', lang), site.url).href;
@@ -98,6 +104,7 @@ const gallery = await Promise.all(
 									<span class="num">{String(i + 1).padStart(2, '0')}</span>
 									<h3>{s.title}</h3>
 									<p>{s.text}</p>
+									<CardLinks slugs={s.pages} />
 								</div>
 							</li>
 						))

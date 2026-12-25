@@ -1,6 +1,6 @@
 ---
 name: 'Remont kuchni'
-metaTitle: 'Remont kuchni Kraków — płytki, zabudowy, instalacje | PerfectWnętrza'
+metaTitle: 'Remont kuchni Kraków — płytki i zabudowy | PerfectWnętrza'
 description: 'Remont kuchni w Krakowie i okolicach: płytki, zabudowy na wymiar, instalacje, malowanie i podłogi. Jeden opiekun zlecenia i bezpłatna wycena.'
 title: 'Remont kuchni'
 titleAccent: 'w Krakowie'

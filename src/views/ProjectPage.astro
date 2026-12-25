@@ -47,8 +47,8 @@ const images = await Promise.all((await getGalleryImages(project)).map((img, i) 
 ---
 
 <Layout
-	title={`${title} — ${p.metaSuffix} | PerfectWnętrza`}
-	description={`${summary ?? `${title}${location ? `, ${location}` : ''}.`} ${p.metaDescription}`}
+	title={`${title} — ${location ?? p.metaSuffix} | PerfectWnętrza`}
+	description={`${title}${location ? ` — ${location}` : ''}. ${summary ?? p.metaDescription}`}
 >
 	<Header />
 	<main>
@@ -56,29 +56,31 @@ const images = await Promise.all((await getGalleryImages(project)).map((img, i) 
 			<div class="container">
 				<a href={L('/#realizacje')} class="back"><span aria-hidden="true">←</span> {p.all}</a>
 				<h1>{title}</h1>
-				{summary && <p class="summary">{summary}</p>}
+				<div class="details">
+					{summary && <p class="summary">{summary}</p>}
 
-				{
-					facts.length > 0 && (
-						<dl class="facts">
-							{facts.map((fact) => (
-								<div>
-									<dt>{fact.label}</dt>
-									<dd>{fact.value}</dd>
-								</div>
-							))}
-						</dl>
-					)
-				}
+					{
+						facts.length > 0 && (
+							<dl class="facts">
+								{facts.map((fact) => (
+									<div>
+										<dt>{fact.label}</dt>
+										<dd>{fact.value}</dd>
+									</div>
+								))}
+							</dl>
+						)
+					}
 
-				{
-					scope && scope.length > 0 && (
-						<div class="scope">
-							<h2>{p.scopeTitle}</h2>
-							<ul>{scope.map((s) => <li>{s}</li>)}</ul>
-						</div>
-					)
-				}
+					{
+						scope && scope.length > 0 && (
+							<div class="scope">
+								<h2>{p.scopeTitle}</h2>
+								<ul>{scope.map((s) => <li>{s}</li>)}</ul>
+							</div>
+						)
+					}
+				</div>
 			</div>
 		</section>
 
@@ -234,6 +236,32 @@ const images = await Promise.all((await getGalleryImages(project)).map((img, i) 
 	}
 	.scope {
 		margin-top: 32px;
+	}
+	/* Tablet and desktop: facts in a right-hand column, description and scope on the left. */
+	@media (min-width: 700px) {
+		.details {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) 240px;
+			grid-template-rows: auto 1fr;
+			column-gap: 48px;
+			margin-top: 24px;
+		}
+		.summary,
+		.scope {
+			grid-column: 1;
+		}
+		.summary {
+			margin-top: 0;
+		}
+		.facts {
+			grid-column: 2;
+			grid-row: 1 / span 2;
+			flex-direction: column;
+			align-self: start;
+			margin: 0;
+			padding-left: 32px;
+			border-left: 1px solid var(--line);
+		}
 	}
 	.scope h2 {
 		font-size: 20px;

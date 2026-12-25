@@ -16,6 +16,7 @@ translations:
   uk:
     title: 'Ванна кімната в сірій плитці'
     summary: 'Сіра плитка під камінь на стінах, темна підлога та підвісний унітаз із прихованою інсталяцією.'
+    location: 'Краків'
     scope:
       - 'Плитка на стінах і підлозі'
       - 'Обшивка прихованої інсталяції'
@@ -24,7 +25,7 @@ photos:
   - toaleta-05.jpg
   - toaleta-07.jpg
   - toaleta-04.jpg
-# location: 'Kraków'
+location: 'Kraków'
 # area: 45          # m²
 # duration: '6 tygodni'
 # year: 2026

@@ -1,0 +1,50 @@
+---
+/** Links from a service card to its landing pages (/uslugi/<slug>/). Renders nothing without slugs. */
+import { getLang, localize } from '../i18n';
+import { getServices } from '../lib/services';
+
+interface Props {
+	slugs?: string[];
+}
+
+const { slugs = [] } = Astro.props;
+const lang = getLang(Astro.url);
+const services = await getServices(lang);
+const links = slugs.map((slug) => {
+	const service = services.find((s) => s.slug === slug);
+	if (!service) throw new Error(`CardLinks: no service page "${slug}" in ${lang}`);
+	return { href: localize(`/uslugi/${slug}/`, lang), name: service.data.name };
+});
+---
+
+{
+	links.length > 0 && (
+		<div class="card-links">
+			{links.map((link) => (
+				<a href={link.href}>
+					{link.name} <span aria-hidden="true">→</span>
+				</a>
+			))}
+		</div>
+	)
+}
+
+<style>
+	.card-links {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		margin-top: 16px;
+	}
+	a {
+		padding: 8px 0;
+		font-size: 15px;
+		font-weight: 500;
+		text-decoration: none;
+		color: var(--accent-dark);
+	}
+	a:hover {
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+</style>

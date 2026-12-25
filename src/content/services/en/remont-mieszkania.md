@@ -1,7 +1,7 @@
 ---
 name: 'Apartment renovation'
-metaTitle: 'Apartment renovation in Kraków — renovation and modernisation | PerfectWnętrza'
-description: 'Renovation and modernisation of apartments, houses and commercial premises in Kraków and the surrounding area. A refresh or a full rebuild — with one project manager and a free quote.'
+metaTitle: 'Apartment renovation in Kraków — free quote | PerfectWnętrza'
+description: 'Renovation of apartments, houses and commercial premises in Kraków and nearby. A refresh or a full rebuild, one project manager and a free quote.'
 title: 'Apartment renovation'
 titleAccent: 'without surprises'
 lead: 'A refresh or a full rebuild of an apartment, house or commercial space. One team, one schedule and full responsibility for the result.'

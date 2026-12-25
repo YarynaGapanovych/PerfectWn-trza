@@ -1,7 +1,7 @@
 ---
 name: 'Kitchen renovation'
-metaTitle: 'Kitchen renovation in Kraków — tiling, built-ins, installations | PerfectWnętrza'
-description: 'Kitchen renovation in Kraków and the surrounding area: tiling, made-to-measure built-ins, installations, painting and flooring. One project manager and a free quote.'
+metaTitle: 'Kitchen renovation in Kraków — free quote | PerfectWnętrza'
+description: 'Kitchen renovation in Kraków and nearby: tiling, made-to-measure built-ins, installations, painting and flooring. One project manager, free quote.'
 title: 'Kitchen renovation'
 titleAccent: 'in Kraków'
 lead: 'We build a kitchen from scratch or refresh the one you have — tiling, made-to-measure built-ins, installations, walls and floors. All in one schedule.'

@@ -1,6 +1,6 @@
 ---
 name: 'Sprzątanie mieszkań na doby'
-metaTitle: 'Sprzątanie mieszkań na doby Kraków — Airbnb, Booking | PerfectWnętrza'
+metaTitle: 'Sprzątanie mieszkań na doby Kraków — Airbnb | PerfectWnętrza'
 description: 'Sprzątanie apartamentów na wynajem krótkoterminowy w Krakowie: sprzątanie między gośćmi, wymiana pościeli i ręczników, uzupełnianie zapasów. Bezpłatna wycena.'
 kind: cleaning
 title: 'Sprzątanie mieszkań'

@@ -17,6 +17,7 @@ translations:
   uk:
     title: 'Кухня — плитка над стільницею'
     summary: 'Стіна над стільницею до і після укладання плитки: великі плитки під терацо.'
+    location: 'Краків'
     scope:
       - 'Захист меблів і стільниці'
       - 'Підготовка стіни під плитку'
@@ -26,7 +27,7 @@ pairs:
   - before: kuchnia-01.jpg
     after: kuchnia-03.jpg
 photos: []
-# location: 'Kraków'
+location: 'Kraków'
 # area: 45          # m²
 # duration: '6 tygodni'
 # year: 2026

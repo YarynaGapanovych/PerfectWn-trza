@@ -1,7 +1,7 @@
 ---
 name: 'Bathroom renovation'
-metaTitle: 'Bathroom renovation in Kraków — complete, with a free quote | PerfectWnętrza'
-description: 'Bathroom renovation in Kraków and the surrounding area: tiling, installations, made-to-measure built-ins and cleaning after the work. One project manager and a free quote.'
+metaTitle: 'Bathroom renovation in Kraków — free quote | PerfectWnętrza'
+description: 'Bathroom renovation in Kraków and nearby: tiling, installations, made-to-measure built-ins and cleaning afterwards. One project manager, free quote.'
 title: 'Bathroom renovation'
 titleAccent: 'in Kraków'
 lead: 'We renovate bathrooms and toilets from start to finish — from precise tiling, through installations, to made-to-measure built-ins. One team, a clear schedule and a free quote.'
